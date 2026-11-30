@@ -1,0 +1,36 @@
+node_modules/
+
+.next/
+out/
+build/
+dist/
+coverage/
+
+# Prisma generated clients (regenerate with `npm run db:generate`)
+src/generated/
+
+# Local databases and datfiles, personal data, never commit.
+# data/ ships as an empty folder (data/.gitkeep is force-added).
+data/*
+!data/.gitkeep
+*.db
+*.db-journal
+*.db.bak*
+
+# Environment .env.example is committed, real .env is not
+.env
+.env.local
+.env*.local
+
+tsconfig.tsbuildinfo
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+.vercel
+
+.DS_Store
+Thumbs.db
+
+# Local deploy helpers (personal, machine-specific)
+deploy.sh
+Makefile

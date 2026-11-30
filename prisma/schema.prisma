@@ -1,0 +1,126 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Platform {
+  id         Int      @id @default(autoincrement())
+  slug       String   @unique
+  name       String
+  datVersion String?
+  datDate    String?
+  gameCount  Int      @default(0)
+  games      Game[]
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  igdbId         Int?
+  ssId           Int?
+  rawgId         Int?
+  catalogSyncedAt DateTime?
+  catalogNote    String?
+}
+
+model Game {
+  id          Int         @id @default(autoincrement())
+  name        String
+  normalizedName String  @default("")
+  category    String      @default("Games")
+  region      String?
+  regionGroup String      @default("Other")
+  sizeBytes   BigInt?
+  discNumber  Int?
+  datYear     Int?
+  manufacturer String?
+  romName String?
+  romSize BigInt?
+  romCrc  String?
+  romMd5  String?
+  status      String      @default("none")
+  maxPlayers  Int?
+  releaseDate String?
+  description String?
+  rating      Int?
+  platform    Platform    @relation(fields: [platformId], references: [id], onDelete: Cascade)
+  platformId  Int
+  gameGenre   GameGenre[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  @@unique([platformId, name])
+  @@index([platformId, category, status])
+  @@index([platformId, normalizedName])
+  @@index([regionGroup])
+  @@index([name])
+  @@index([status])
+  @@index([releaseDate])
+  @@index([maxPlayers])
+  @@index([updatedAt])
+  @@index([sizeBytes])
+}
+
+model Genre {
+  id    Int         @id @default(autoincrement())
+  slug  String      @unique
+  name  String
+  games GameGenre[]
+
+  @@index([name])
+}
+
+model GameGenre {
+  game    Game  @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  gameId  Int
+  genre   Genre @relation(fields: [genreId], references: [id], onDelete: Cascade)
+  genreId Int
+
+  @@index([genreId])
+  @@id([gameId, genreId])
+}
+
+model GenreLookup {
+  id             Int     @id @default(autoincrement())
+  platformSlug   String
+  normalizedName String
+  manual         Boolean @default(false)
+  manualSource   String?
+  genres         String  @default("")
+  triedSources   String  @default("")
+  players        String?
+  playersTriedSources String @default("")
+  releaseDate    String?
+  summary        String?
+  summaryTriedSources String @default("")
+  rating         String?
+  ratingTriedSources String @default("")
+  timeoutSkips   Int     @default(0)
+  matcherVersion Int     @default(0)
+
+  @@unique([platformSlug, normalizedName])
+}
+
+model TranslatedTitle {
+  normalizedName String   @id
+  englishName    String?
+  updatedAt      DateTime @updatedAt
+}
+
+model Setting {
+  key   String @id
+  value String
+}
+
+model UsefulLink {
+  id          Int      @id @default(autoincrement())
+  title       String
+  url         String
+  description String?
+  category    String   @default("Emulator")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category])
+}

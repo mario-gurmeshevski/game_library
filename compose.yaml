@@ -1,0 +1,24 @@
+services:
+  migrate:
+    build:
+      context: .
+      target: migrator
+    image: game-library-migrate
+    volumes:
+      - ./data:/app/data
+    user: "1000:1000"
+
+  game-library:
+    build:
+      context: .
+      target: runner
+    image: game-library
+    container_name: game-library
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

@@ -1,0 +1,58 @@
+{
+  "name": "game-library",
+  "version": "1.0.0",
+  "description": "Self-hosted game collection tracker built from datfiles, Have/Want/Delete tracking, genre auto-fetch from IGDB/ScreenScraper/RAWG, single-container SQLite deployment.",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "import": "tsx src/scripts/import-dats.ts",
+    "fetch-genres": "tsx src/scripts/fetch-genres.ts",
+    "deploy": "docker compose up -d --build",
+    "docker:build": "docker compose build",
+    "docker:rebuild": "docker compose build --no-cache",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down",
+    "docker:restart": "docker compose restart",
+    "docker:logs": "docker compose logs -f"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.3.0",
+    "@prisma/adapter-better-sqlite3": "^7.10.0",
+    "@prisma/client": "^7.10.0",
+    "fast-xml-parser": "^5.11.0",
+    "motion": "13.2.0",
+    "next": "16.3.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-icons": "^5.7.0",
+    "react-virtuoso": "^4.18.12"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.3",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
+    "dotenv": "^17.4.2",
+    "esbuild": "^0.28.2",
+    "eslint": "~9.39.5",
+    "eslint-config-next": "^16.3.4",
+    "prisma": "^7.10.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.12",
+    "typescript": "~6.0.3"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "prisma@7.10.0": true,
+    "unrs-resolver@1.12.2": true
+  }
+}

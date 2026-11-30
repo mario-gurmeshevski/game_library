@@ -1,0 +1,22 @@
+# Run Game Library from the prebuilt GHCR images instead of building locally.
+#
+#   mkdir -p data        # drop your .dat files in here
+#   docker compose -f compose.ghcr.yaml up -d
+services:
+  migrate:
+    image: ghcr.io/mario-gurmeshevski/game_library:latest-migrator
+    volumes:
+      - ./data:/app/data
+    user: "1000:1000"
+
+  game-library:
+    image: ghcr.io/mario-gurmeshevski/game_library:latest
+    container_name: game-library
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
