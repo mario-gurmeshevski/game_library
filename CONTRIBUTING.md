@@ -2,9 +2,11 @@
 
 ## Development Setup
 
-- Node.js ≥ 22
+- Node.js ≥ 22.13
 
 - A C toolchain (Python 3, make, g++) — `better-sqlite3` compiles from source whenever no prebuilt binary exists for your platform; the Docker image always builds it from source and installs these automatically.
+
+- The same Node for `npm install` and `npm run dev` — `better-sqlite3` is a native addon bound to Node's ABI, so after switching Node versions run `npm rebuild better-sqlite3`, otherwise every database call fails with a `NODE_MODULE_VERSION` mismatch.
 
 ```bash
 
@@ -77,7 +79,7 @@ src/
 
 - **TypeScript is pinned to `~6.0.3`**: `typescript-eslint` (via `eslint-config-next`) does not yet support TS 7, and TS 6 is the tooling-compatible line alongside TS 7's native compiler.
 
-- **ESLint is pinned to `~9.39.5`**: `eslint-plugin-react` (via `eslint-config-next`) supports ESLint ≤ 9.x only.
+- **ESLint is `~10.16.0`**: `eslint-config-next` supports ESLint 10 from 16.4.0. The plugins it nests (`eslint-plugin-react`, `-jsx-a11y`, `-import`) still declare peer ranges that end at ESLint 9, so `npm install` prints `ERESOLVE overriding peer dependency` warnings for them - expected, and linting is unaffected.
 
 ## Known Tradeoffs
 

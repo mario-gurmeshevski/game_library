@@ -82,8 +82,9 @@ jobs:
       - name: Export digests
         run: |
           mkdir -p /tmp/digests
-          touch "/tmp/digests/app-${{ steps.app.outputs.digest }}"
-          touch "/tmp/digests/migrator-${{ steps.migrator.outputs.digest }}"
+          app="${{ steps.app.outputs.digest }}"
+          migrator="${{ steps.migrator.outputs.digest }}"
+          touch "/tmp/digests/app-${app#sha256:}" "/tmp/digests/migrator-${migrator#sha256:}"
 
       - name: Upload digests
         uses: actions/upload-artifact@v4
@@ -146,12 +147,12 @@ jobs:
         working-directory: /tmp/digests
         run: |
           app_sources=""
-          for d in app-sha256-*; do
-            app_sources="$app_sources ${IMAGE}@${d#app-}"
+          for d in app-*; do
+            app_sources="$app_sources ${IMAGE}@sha256:${d#app-}"
           done
           migrator_sources=""
-          for d in migrator-sha256-*; do
-            migrator_sources="$migrator_sources ${IMAGE}@${d#migrator-}"
+          for d in migrator-*; do
+            migrator_sources="$migrator_sources ${IMAGE}@sha256:${d#migrator-}"
           done
           echo "app sources:$app_sources"
           echo "migrator sources:$migrator_sources"

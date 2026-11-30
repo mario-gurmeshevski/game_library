@@ -8,7 +8,7 @@ A self-hosted game collection tracker built from [Redump](https://redump.org/), 
 
 - Datfiles for the systems you collect — free downloads from [Redump](https://redump.org/downloads/), [No-Intro](https://datomatic.no-intro.org/), [TOSEC](https://www.tosecdev.org/), FinalBurn Neo, or MAME (see [Datfiles](docs/datfiles.md))
 
-- Node.js ≥ 22 (only needed for [local development](CONTRIBUTING.md) without Docker)
+- Node.js ≥ 22.13 (only needed for [local development](CONTRIBUTING.md) without Docker)
 
 ## Quick Start
 
@@ -45,6 +45,8 @@ A self-hosted game collection tracker built from [Redump](https://redump.org/), 
 5. **Optional - connect game-data providers** on the app's [Settings page](http://localhost:3000/settings): free [IGDB](https://www.igdb.com/) and [ScreenScraper](https://www.screenscraper.fr/) accounts are the recommended pair and unlock genre tags, player counts, release dates, descriptions and ratings. [RAWG](https://rawg.io/) is not necessary - it only backfills titles the other two miss. Signup steps: [Providers](docs/providers.md).
 
    **Also recommended for the fetch**: enable **Title Translation** on the same page and download the French, German, Russian and Spanish models (~100-130 MB each, one-time). Localized dat titles ("007 - Le Monde ne Suffit Pas") can only match providers under their English name, and translation runs fully on your machine - no external service, no rate limits.
+
+> Deploying on a server with a compose manager like [Dockge](https://github.com/louislam/dockge)? A ready-made compose file is provided — just use it there (the one from step 1) and you're set.
 
 > Cloned this repository instead? `docs/compose.ghcr.yaml` is already in `docs/`, or skip the prebuilt image entirely and build from source with `docker compose up -d --build`, see [Hosting](docs/hosting.md).
 
