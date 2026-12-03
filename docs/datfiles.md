@@ -4,7 +4,7 @@ A "datfile" is an XML catalog of a system's known ROM/disc images — file names
 
 ## Where to Get Them
 
-- **Redump** (<https://redump.org/downloads/>) — optical-disc systems (PlayStation, PS2, PS3, Xbox, GameCube, Wii, Saturn, Dreamcast, …). Download the datfiles for the systems you collect.
+- **Redump** (<http://redump.org/downloads/>) — optical-disc systems (PlayStation, PS2, PS3, Xbox, GameCube, Wii, Saturn, Dreamcast, …). Download the datfiles for the systems you collect.
 
 - **No-Intro** (<https://datomatic.no-intro.org/>) — cartridge and digital systems (NES, SNES, N64, DS, Switch, …). Pick a system, export the standard datfile.
 
